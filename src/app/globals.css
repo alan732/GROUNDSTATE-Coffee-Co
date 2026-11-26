@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --espresso: #292019;
+  --oat-cream: #F3EBDD;
+  --roasted-brown: #76523B;
+  --burnt-orange: #C96D43;
+  --butter-yellow: #E9CA78;
+  --warm-white: #FAF8F3;
+
+  --background: #FAF8F3;
+  --foreground: #292019;
+}
+
+@theme inline {
+  --color-espresso: var(--espresso);
+  --color-oat-cream: var(--oat-cream);
+  --color-roasted-brown: var(--roasted-brown);
+  --color-burnt-orange: var(--burnt-orange);
+  --color-butter-yellow: var(--butter-yellow);
+  --color-warm-white: var(--warm-white);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-ui: var(--font-sora), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--warm-white);
+  color: var(--espresso);
+  font-family: var(--font-dm-sans), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial & UI Type Scale Helpers */
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-sora), sans-serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-dm-mono), monospace;
+  letter-spacing: 0.08em;
+}
+
+/* Accessible Focus States */
+:focus-visible {
+  outline: 2px solid var(--burnt-orange);
+  outline-offset: 2px;
+}
+
+/* Balanced headings & pretty body copy */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
